@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MODA — Timeless Elegance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo">MO<span>DA</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" data-lang="nav_home">Home</a></li>
+    <li><a href="#shop" data-lang="nav_collection">Collection</a></li>
+    <li><a href="#promotions" data-lang="nav_editorial">Editorial</a></li>
+    <li><a href="#" id="orderTrackLink" data-lang="nav_order">Order Status</a></li>
+  </ul>
+  <div class="nav-actions">
+    <select class="lang-select" id="langSelect">
+      <option value="en_us">EN</option>
+      <option value="en_gb">EN-UK</option>
+      <option value="id_id">ID</option>
+      <option value="fr_fr">FR</option>
+    </select>
+    <select class="currency-select" id="currencySelect">
+      <option value="USD">$ USD</option>
+      <option value="IDR">Rp IDR</option>
+      <option value="EUR">€ EUR</option>
+      <option value="JPY">¥ JPY</option>
+      <option value="GBP">£ GBP</option>
+    </select>
+    <button class="nav-action" id="cartToggle"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<div class="promo-bar" id="promoBar">
+  <div class="promo-item"><i class="fas fa-truck"></i><span data-lang="promo_shipping">Free shipping on orders over</span> <strong>$200</strong></div>
+  <div class="promo-item"><i class="fas fa-undo"></i><span><strong>30-day</strong> <span data-lang="promo_returns">easy returns</span></span></div>
+  <div class="promo-item"><i class="fas fa-leaf"></i><span data-lang="promo_ethical">Ethically sourced materials</span></div>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag" data-lang="hero_tag">Spring Summer 2026</div>
+    <h1 data-lang="hero_title">The Art of<br>Refined Dressing</h1>
+    <p data-lang="hero_sub">Discover our curated collection of timeless essentials. Garments made to last, designed to impress — because true style never fades.</p>
+    <a href="#shop" class="btn-primary"><span data-lang="hero_cta">Explore Collection</span> <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=600&fit=crop" alt="MODA Collection">
+  </div>
+</section>
+
+<section class="categories">
+  <h2 class="section-title" data-lang="section_categories">Categories</h2>
+  <div class="cat-grid" id="catGrid">
+    <div class="cat-card"><i class="fas fa-tshirt"></i><h4>Tops</h4></div>
+    <div class="cat-card"><i class="fas fa-vest"></i><h4>Outerwear</h4></div>
+    <div class="cat-card"><i class="fas fa-shoe-prints"></i><h4>Shoes</h4></div>
+    <div class="cat-card"><i class="fas fa-gem"></i><h4>Accessories</h4></div>
+    <div class="cat-card"><i class="fas fa-clock"></i><h4>Bottoms</h4></div>
+    <div class="cat-card"><i class="fas fa-vest"></i><h4>Dresses</h4></div>
+  </div>
+</section>
+
+<section class="products" id="shop">
+  <h2 class="section-title" data-lang="section_collection">The Collection</h2>
+  <div style="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:40px">
+    <div class="filter-bar" id="filterBar" style="margin:0">
+      <button class="filter-pill active" data-filter="all" data-lang="filter_all">All</button>
+      <button class="filter-pill" data-filter="Tops">Tops</button>
+      <button class="filter-pill" data-filter="Bottoms">Bottoms</button>
+      <button class="filter-pill" data-filter="Outerwear">Outerwear</button>
+      <button class="filter-pill" data-filter="Dresses">Dresses</button>
+      <button class="filter-pill" data-filter="Accessories">Accessories</button>
+      <button class="filter-pill" data-filter="Shoes">Shoes</button>
+    </div>
+    <select class="sort-select" id="sortSelect">
+      <option value="default" data-lang="sort_default">Default</option>
+      <option value="price_asc" data-lang="sort_asc">Price: Low to High</option>
+      <option value="price_desc" data-lang="sort_desc">Price: High to Low</option>
+      <option value="rating" data-lang="sort_rating">Top Rated</option>
+    </select>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<div class="recent-section" id="recentSection" style="display:none">
+  <h2 class="section-title" data-lang="section_recent">Recently Viewed</h2>
+  <div class="recent-grid" id="recentGrid"></div>
+</div>
+
+<section class="promotions" id="promotions">
+  <h2 class="section-title" data-lang="section_offers">Current Offers</h2>
+  <div class="promo-grid" id="promoGrid"></div>
+</section>
+
+<div class="features" id="featuresStrip"></div>
+
+<section class="newsletter">
+  <h3 data-lang="newsletter_title">Become a Member</h3>
+  <p data-lang="newsletter_sub">Receive early access to new arrivals, exclusive edits, and 10% off your first order.</p>
+  <form class="newsletter-form" onsubmit="event.preventDefault();showToast(t('newsletter_success'));">
+    <input type="email" id="newsletterEmail" data-lang="newsletter_placeholder" placeholder="Your email address" required>
+    <button type="submit" data-lang="newsletter_btn">Subscribe</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">MO<span>DA</span></div>
+      <p data-lang="footer_tag">Timeless elegance, crafted for you. Each piece is thoughtfully designed and ethically made.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-lang="footer_collections">Collections</h4>
+      <a href="#" data-lang="footer_all">All</a>
+      <a href="#" data-lang="footer_new">New Arrivals</a>
+      <a href="#" data-lang="footer_best">Best Sellers</a>
+      <a href="#" data-lang="footer_sale">Sale</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-lang="footer_support">Support</h4>
+      <a href="#" data-lang="footer_contact">Contact</a>
+      <a href="#" data-lang="footer_shipping">Shipping</a>
+      <a href="#" data-lang="footer_returns">Returns</a>
+      <a href="#" data-lang="footer_guide">Size Guide</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-lang="footer_connect">Connect</h4>
+      <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="#"><i class="fab fa-pinterest"></i> Pinterest</a>
+      <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+      <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+    </div>
+  </div>
+  <div class="footer-bottom" data-lang="footer_copy">&copy; 2026 MODA. All rights reserved.</div>
+</footer>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="productModal" style="position:relative">
+    <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+    <div class="modal-images">
+      <img class="modal-main-img" id="modalMainImg" src="" alt="">
+      <div class="modal-thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-cat" id="modalCat"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-rating" id="modalRating"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-options">
+        <h4 data-lang="size_label">Size</h4><div class="size-options" id="sizeOptions"></div>
+        <h4 data-lang="color_label">Color</h4><div class="color-options" id="colorOptions"></div>
+      </div>
+      <button class="modal-add-btn" id="modalAddBtn"><i class="fas fa-shopping-bag"></i> <span data-lang="add_to_cart">Add to Cart</span></button>
+      <div class="related-products" id="relatedProducts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-bag" style="margin-right:8px"></i><span data-lang="cart_title">Your Cart</span></h3>
+    <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><i class="fas fa-shopping-bag"></i><p data-lang="cart_empty">Your cart is empty</p></div>
+  </div>
+  <div class="cart-promo" id="cartPromo" style="display:none">
+    <div class="cart-promo-row">
+      <input id="promoInput" data-lang="promo_placeholder" placeholder="Enter promo code">
+      <button id="promoApplyBtn" data-lang="promo_apply">Apply</button>
+    </div>
+    <div class="cart-discount" id="cartDiscount" style="display:none"></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-original" id="cartTotalOriginal" style="display:none"></div>
+    <div class="cart-total"><span data-lang="cart_subtotal">Subtotal</span><span id="cartTotal">$0.00</span></div>
+    <button class="cart-checkout" id="cartCheckoutBtn" data-lang="cart_checkout">Checkout <i class="fas fa-arrow-right" style="margin-left:8px"></i></button>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal-overlay modal-checkout" id="checkoutOverlay">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" id="checkoutClose"><i class="fas fa-times"></i></button>
+    <div class="checkout-body" id="checkoutBody">
+      <h3><span>//</span> <span data-lang="checkout_title">Checkout</span></h3>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <div id="checkoutForm">
+        <div class="form-group"><label data-lang="checkout_name">Full Name</label><input id="coName" required></div>
+        <div class="form-group"><label data-lang="checkout_phone">Phone Number</label><input id="coPhone" required></div>
+        <div class="form-row">
+          <div class="form-group"><label data-lang="checkout_city">City</label><input id="coCity"></div>
+          <div class="form-group"><label data-lang="checkout_postal">Postal Code</label><input id="coPostal"></div>
+        </div>
+        <div class="form-group"><label data-lang="checkout_address">Full Address</label><textarea id="coAddress" rows="2"></textarea></div>
+        <div class="form-group">
+          <label data-lang="checkout_payment">Payment Method</label>
+          <select id="coPayment">
+            <optgroup label="Bank Transfer">
+              <option value="BCA">BCA Virtual Account</option>
+              <option value="BNI">BNI Virtual Account</option>
+              <option value="Mandiri">Mandiri Virtual Account</option>
+            </optgroup>
+            <optgroup label="E-Wallet">
+              <option value="GoPay">GoPay</option>
+              <option value="OVO">OVO</option>
+              <option value="Dana">Dana</option>
+            </optgroup>
+            <optgroup label="Card">
+              <option value="Visa">Visa / Credit Card</option>
+              <option value="Mastercard">Mastercard</option>
+            </optgroup>
+          </select>
+        </div>
+        <button class="btn-checkout-submit" id="placeOrderBtn" data-lang="checkout_place">Place Order <i class="fas fa-check"></i></button>
+      </div>
+      <div class="order-confirm" id="orderConfirm" style="display:none">
+        <i class="fas fa-check-circle"></i>
+        <h3 data-lang="order_placed">Order Placed!</h3>
+        <p data-lang="order_thanks">Thank you for your purchase.</p>
+        <div class="order-number" id="orderNumber">#MODA-000000</div>
+        <button class="btn-primary" onclick="closeCheckout()" style="margin:0 auto" data-lang="order_continue">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Tracking Modal -->
+<div class="modal-overlay modal-order" id="orderOverlay">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" id="orderClose"><i class="fas fa-times"></i></button>
+    <div class="order-track-body">
+      <h3><span>//</span> <span data-lang="order_title">Order Status</span></h3>
+      <div class="order-track-form">
+        <input id="orderTrackInput" data-lang="order_placeholder" placeholder="Enter order number e.g. #MODA-123456">
+        <button id="orderTrackBtn" data-lang="order_track">Track Order</button>
+      </div>
+      <div class="order-result" id="orderResult"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script>
+/* ===== LANGUAGES ===== */
+var LANG = {
+  en_us:{name:"English (US)",nav_home:"Home",nav_collection:"Collection",nav_editorial:"Editorial",nav_order:"Order Status",
+    promo_shipping:"Free shipping on orders over",promo_returns:"easy returns",promo_ethical:"Ethically sourced materials",
+    hero_tag:"Spring Summer 2026",hero_title:"The Art of<br>Refined Dressing",
+    hero_sub:"Discover our curated collection of timeless essentials. Garments made to last, designed to impress.",
+    hero_cta:"Explore Collection",
+    section_categories:"Categories",section_collection:"The Collection",section_recent:"Recently Viewed",section_offers:"Current Offers",
+    filter_all:"All",sort_default:"Default",sort_asc:"Price: Low to High",sort_desc:"Price: High to Low",sort_rating:"Top Rated",
+    add_to_cart:"Add to Cart",added:"Added to your cart",
+    cart_title:"Your Cart",cart_empty:"Your cart is empty",cart_subtotal:"Subtotal",cart_checkout:"Checkout",
+    promo_placeholder:"Enter promo code",promo_apply:"Apply",promo_invalid:"Invalid promo code",promo_applied:"Discount applied!",
+    size_label:"Size",color_label:"Color",
+    checkout_title:"Checkout",checkout_name:"Full Name",checkout_phone:"Phone Number",checkout_city:"City",checkout_postal:"Postal Code",
+    checkout_address:"Full Address",checkout_payment:"Payment Method",checkout_place:"Place Order",checkout_required:"Please fill in all required fields",
+    order_title:"Order Status",order_placeholder:"Enter order number e.g. #MODA-123456",order_track:"Track Order",
+    order_notfound:"Order not found",order_placed:"Order Placed!",order_thanks:"Thank you for your purchase.",order_continue:"Continue Shopping",
+    newsletter_title:"Become a Member",newsletter_sub:"Receive early access to new arrivals, exclusive edits, and 10% off your first order.",
+    newsletter_btn:"Subscribe",newsletter_placeholder:"Your email address",newsletter_success:"Thank you for subscribing!",
+    footer_tag:"Timeless elegance, crafted for you.",footer_collections:"Collections",footer_all:"All",footer_new:"New Arrivals",
+    footer_best:"Best Sellers",footer_sale:"Sale",footer_support:"Support",footer_contact:"Contact",footer_shipping:"Shipping",
+    footer_returns:"Returns",footer_guide:"Size Guide",footer_connect:"Connect",footer_copy:"&copy; 2026 MODA. All rights reserved.",
+    status_pending:"Pending",status_processing:"Processing",status_shipped:"Shipped",status_delivered:"Delivered",status_cancelled:"Cancelled"},
+
+  en_gb:{name:"English (UK)",nav_home:"Home",nav_collection:"Collection",nav_editorial:"Editorial",nav_order:"Order Status",
+    promo_shipping:"Free delivery on orders over",promo_returns:"easy returns",promo_ethical:"Ethically sourced materials",
+    hero_tag:"Spring Summer 2026",hero_title:"The Art of<br>Refined Dressing",
+    hero_sub:"Discover our curated collection of timeless essentials. Garments made to last, designed to impress.",
+    hero_cta:"Explore Collection",
+    section_categories:"Categories",section_collection:"The Collection",section_recent:"Recently Viewed",section_offers:"Current Offers",
+    filter_all:"All",sort_default:"Default",sort_asc:"Price: Low to High",sort_desc:"Price: High to Low",sort_rating:"Top Rated",
+    add_to_cart:"Add to Basket",added:"Added to your basket",
+    cart_title:"Your Basket",cart_empty:"Your basket is empty",cart_subtotal:"Subtotal",cart_checkout:"Checkout",
+    promo_placeholder:"Enter promo code",promo_apply:"Apply",promo_invalid:"Invalid promo code",promo_applied:"Discount applied!",
+    size_label:"Size",color_label:"Colour",
+    checkout_title:"Checkout",checkout_name:"Full Name",checkout_phone:"Phone Number",checkout_city:"Town/City",checkout_postal:"Postcode",
+    checkout_address:"Full Address",checkout_payment:"Payment Method",checkout_place:"Place Order",checkout_required:"Please fill in all required fields",
+    order_title:"Order Status",order_placeholder:"Enter order number e.g. #MODA-123456",order_track:"Track Order",
+    order_notfound:"Order not found",order_placed:"Order Placed!",order_thanks:"Thank you for your purchase.",order_continue:"Continue Shopping",
+    newsletter_title:"Become a Member",newsletter_sub:"Receive early access to new arrivals, exclusive edits, and 10% off your first order.",
+    newsletter_btn:"Subscribe",newsletter_placeholder:"Your email address",newsletter_success:"Thank you for subscribing!",
+    footer_tag:"Timeless elegance, crafted for you.",footer_collections:"Collections",footer_all:"All",footer_new:"New Arrivals",
+    footer_best:"Best Sellers",footer_sale:"Sale",footer_support:"Support",footer_contact:"Contact",footer_shipping:"Delivery",
+    footer_returns:"Returns",footer_guide:"Size Guide",footer_connect:"Connect",footer_copy:"&copy; 2026 MODA. All rights reserved.",
+    status_pending:"Pending",status_processing:"Processing",status_shipped:"Dispatched",status_delivered:"Delivered",status_cancelled:"Cancelled"},
+
+  id_id:{name:"Bahasa Indonesia",nav_home:"Beranda",nav_collection:"Koleksi",nav_editorial:"Editorial",nav_order:"Status Pesanan",
+    promo_shipping:"Gratis ongkir untuk pesanan di atas",promo_returns:"pengembalian mudah",promo_ethical:"Bahan etis & ramah lingkungan",
+    hero_tag:"Musim Semi Panas 2026",hero_title:"Seni<br>Berpakaian Elegan",
+    hero_sub:"Temukan koleksi pilihan esensial klasik kami. Pakaian yang dibuat untuk bertahan lama, dirancang untuk memukau.",
+    hero_cta:"Jelajahi Koleksi",
+    section_categories:"Kategori",section_collection:"Koleksi",section_recent:"Baru Dilihat",section_offers:"Penawaran",
+    filter_all:"Semua",sort_default:"Urutkan",sort_asc:"Harga: Rendah ke Tinggi",sort_desc:"Harga: Tinggi ke Rendah",sort_rating:"Terpopuler",
+    add_to_cart:"Tambah ke Keranjang",added:"Ditambahkan ke keranjang",
+    cart_title:"Keranjang",cart_empty:"Keranjang Anda kosong",cart_subtotal:"Subtotal",cart_checkout:"Checkout",
+    promo_placeholder:"Masukkan kode promo",promo_apply:"Gunakan",promo_invalid:"Kode promo tidak valid",promo_applied:"Diskon berhasil!",
+    size_label:"Ukuran",color_label:"Warna",
+    checkout_title:"Checkout",checkout_name:"Nama Lengkap",checkout_phone:"Nomor Telepon",checkout_city:"Kota",checkout_postal:"Kode Pos",
+    checkout_address:"Alamat Lengkap",checkout_payment:"Metode Pembayaran",checkout_place:"Pesan Sekarang",checkout_required:"Harap isi semua field yang wajib",
+    order_title:"Status Pesanan",order_placeholder:"Masukkan nomor pesanan e.g. #MODA-123456",order_track:"Cari Pesanan",
+    order_notfound:"Pesanan tidak ditemukan",order_placed:"Pesanan Berhasil!",order_thanks:"Terima kasih atas pembelian Anda.",order_continue:"Belanja Lagi",
+    newsletter_title:"Jadi Member",newsletter_sub:"Dapatkan akses awal ke koleksi baru dan diskon 10% untuk pesanan pertama.",
+    newsletter_btn:"Langganan",newsletter_placeholder:"Email Anda",newsletter_success:"Terima kasih telah berlangganan!",
+    footer_tag:"Keanggunan abadi, dibuat untuk Anda.",footer_collections:"Koleksi",footer_all:"Semua",footer_new:"Baru",
+    footer_best:"Terlaris",footer_sale:"Diskon",footer_support:"Bantuan",footer_contact:"Kontak",footer_shipping:"Pengiriman",
+    footer_returns:"Retur",footer_guide:"Panduan Ukuran",footer_connect:"Ikuti Kami",footer_copy:"&copy; 2026 MODA. Hak cipta dilindungi.",
+    status_pending:"Menunggu",status_processing:"Diproses",status_shipped:"Dikirim",status_delivered:"Selesai",status_cancelled:"Dibatalkan"},
+
+  fr_fr:{name:"Fran&ccedil;ais",nav_home:"Accueil",nav_collection:"Collection",nav_editorial:"&Eacute;ditorial",nav_order:"Statut Commande",
+    promo_shipping:"Livraison gratuite d&egrave;s",promo_returns:"retours faciles",promo_ethical:"Mat&eacute;riaux &eacute;thiques",
+    hero_tag:"Printemps &Eacute;t&eacute; 2026",hero_title:"L'Art de<br>S'habiller avec &Eacute;l&eacute;gance",
+    hero_sub:"D&eacute;couvrez notre collection d'essentiels intemporels. Des v&ecirc;tements con&ccedil;us pour durer.",
+    hero_cta:"Explorer la Collection",
+    section_categories:"Cat&eacute;gories",section_collection:"La Collection",section_recent:"R&eacute;cemment Vus",section_offers:"Offres Actuelles",
+    filter_all:"Tout",sort_default:"D&eacute;faut",sort_asc:"Prix: Croissant",sort_desc:"Prix: D&eacute;croissant",sort_rating:"Les mieux not&eacute;s",
+    add_to_cart:"Ajouter au Panier",added:"Ajout&eacute; au panier",
+    cart_title:"Votre Panier",cart_empty:"Votre panier est vide",cart_subtotal:"Sous-total",cart_checkout:"Commander",
+    promo_placeholder:"Code promo",promo_apply:"Appliquer",promo_invalid:"Code promo invalide",promo_applied:"R&eacute;duction appliqu&eacute;e!",
+    size_label:"Taille",color_label:"Couleur",
+    checkout_title:"Commande",checkout_name:"Nom Complet",checkout_phone:"T&eacute;l&eacute;phone",checkout_city:"Ville",checkout_postal:"Code Postal",
+    checkout_address:"Adresse Compl&egrave;te",checkout_payment:"M&eacute;thode de Paiement",checkout_place:"Passer la Commande",checkout_required:"Veuillez remplir tous les champs",
+    order_title:"Statut Commande",order_placeholder:"Num&eacute;ro de commande e.g. #MODA-123456",order_track:"Suivre",
+    order_notfound:"Commande introuvable",order_placed:"Commande Pass&eacute;e!",order_thanks:"Merci pour votre achat.",order_continue:"Continuer",
+    newsletter_title:"Devenir Membre",newsletter_sub:"Recevez un acc&egrave;s anticip&eacute; aux nouveaut&eacute;s et 10% de r&eacute;duction.",
+    newsletter_btn:"S'abonner",newsletter_placeholder:"Votre email",newsletter_success:"Merci de votre abonnement!",
+    footer_tag:"L'&eacute;l&eacute;gance intemporelle, faite pour vous.",footer_collections:"Collections",footer_all:"Tout",footer_new:"Nouveaut&eacute;s",
+    footer_best:"Meilleures Ventes",footer_sale:"Soldes",footer_support:"Aide",footer_contact:"Contact",footer_shipping:"Livraison",
+    footer_returns:"Retours",footer_guide:"Guide des Tailles",footer_connect:"Suivez-nous",footer_copy:"&copy; 2026 MODA. Tous droits r&eacute;serv&eacute;s.",
+    status_pending:"En attente",status_processing:"En cours",status_shipped:"Exp&eacute;di&eacute;",status_delivered:"Livr&eacute;",status_cancelled:"Annul&eacute;"}
+};
+
+/* ===== CURRENCIES ===== */
+var CURRENCIES = {USD:{symbol:'$',rate:1},IDR:{symbol:'Rp',rate:15500},EUR:{symbol:'€',rate:0.92},JPY:{symbol:'¥',rate:150},GBP:{symbol:'£',rate:0.79}};
+
+/* ===== FALLBACK DATA ===== */
+var FALLBACK_PRODUCTS = [
+  {id:1,name:"Merino Wool Crew",category:"Tops",price:89,oldPrice:120,image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop",rating:4.8,sizes:["S","M","L","XL"],colors:["#1E1E1E","#D4C5A9","#8B7355"],description:"Luxuriously soft merino wool crew neck sweater. Breathable, temperature-regulating fabric with ribbed cuffs and hem.",badge:"Best Seller",images:["https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&h=700&fit=crop"]},
+  {id:2,name:"Tailored Linen Shirt",category:"Tops",price:68,oldPrice:null,image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=500&fit=crop",rating:4.6,sizes:["XS","S","M","L","XL"],colors:["#F5F0EB","#1E1E1E","#D4C5A9"],description:"Premium European linen shirt with a tailored fit. Mother-of-pearl buttons and a spread collar.",badge:null,images:["https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&h=700&fit=crop"]},
+  {id:3,name:"Cashmere Blend Coat",category:"Outerwear",price:295,oldPrice:395,image:"https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=400&h=500&fit=crop",rating:4.9,sizes:["S","M","L","XL"],colors:["#C9A96E","#1E1E1E","#8B7355"],description:"Timeless double-breasted coat in a cashmere-wool blend. Notched lapels and flap pockets.",badge:"Sale",images:["https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600&h=700&fit=crop"]},
+  {id:4,name:"Silk Evening Dress",category:"Dresses",price:189,oldPrice:null,image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop",rating:4.7,sizes:["XS","S","M","L"],colors:["#1E1E1E","#D4C5A9","#8B4513"],description:"Floor-length silk charmeuse dress with a cowl neckline.",badge:"New",images:["https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=700&fit=crop"]},
+  {id:5,name:"Wool Trousers",category:"Bottoms",price:128,oldPrice:160,image:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=500&fit=crop",rating:4.5,sizes:["XS","S","M","L","XL"],colors:["#1E1E1E","#8B7355","#F5F0EB"],description:"High-waisted wool trousers with a straight leg.",badge:"Sale",images:["https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=700&fit=crop"]},
+  {id:6,name:"Italian Leather Belt",category:"Accessories",price:58,oldPrice:null,image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=500&fit=crop",rating:4.4,sizes:["One Size"],colors:["#1E1E1E","#8B7355","#C9A96E"],description:"Full-grain Italian leather belt with a brushed gold buckle.",badge:null,images:["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=700&fit=crop"]},
+  {id:7,name:"Pima Cotton Tee",category:"Tops",price:42,oldPrice:null,image:"https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=500&fit=crop",rating:4.3,sizes:["XS","S","M","L","XL"],colors:["#FFFFFF","#F5F0EB","#1E1E1E","#8B7355"],description:"Supima cotton jersey tee with a relaxed fit.",badge:"Best Seller",images:["https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&h=700&fit=crop"]},
+  {id:8,name:"Leather Chelsea Boots",category:"Shoes",price:215,oldPrice:275,image:"https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=400&h=500&fit=crop",rating:4.8,sizes:["39","40","41","42","43","44"],colors:["#1E1E1E","#8B7355"],description:"Handcrafted calfskin Chelsea boots with elastic side panels.",badge:"Sale",images:["https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&h=700&fit=crop"]},
+  {id:9,name:"Mohair Blend Scarf",category:"Accessories",price:68,oldPrice:null,image:"https://images.unsplash.com/photo-1520903920243-00d872a2d1c2?w=400&h=500&fit=crop",rating:4.6,sizes:["One Size"],colors:["#C9A96E","#1E1E1E","#D4C5A9"],description:"Lightweight mohair-silk blend scarf with hand-fringed edges.",badge:null,images:["https://images.unsplash.com/photo-1520903920243-00d872a2d1c2?w=600&h=700&fit=crop"]},
+  {id:10,name:"Stretch Cotton Chinos",category:"Bottoms",price:78,oldPrice:null,image:"https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&h=500&fit=crop",rating:4.4,sizes:["28","30","32","34","36"],colors:["#8B7355","#1E1E1E","#F5F0EB"],description:"Slim-stretch chinos in garment-dyed cotton twill.",badge:null,images:["https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&h=700&fit=crop"]},
+  {id:11,name:"Suede Bomber Jacket",category:"Outerwear",price:285,oldPrice:350,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop",rating:4.7,sizes:["S","M","L","XL"],colors:["#8B7355","#1E1E1E"],description:"Buttery-soft suede bomber with a satin lining.",badge:"New",images:["https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&h=700&fit=crop"]},
+  {id:12,name:"Silk Pocket Square",category:"Accessories",price:28,oldPrice:40,image:"https://images.unsplash.com/photo-1589310243389-96a5483213a8?w=400&h=500&fit=crop",rating:4.2,sizes:["One Size"],colors:["#C9A96E","#1E1E1E","#D4C5A9"],description:"Hand-rolled silk pocket square with a subtle woven pattern.",badge:"Sale",images:["https://images.unsplash.com/photo-1589310243389-96a5483213a8?w=600&h=700&fit=crop"]}
+];
+var FALLBACK_SITE = {
+  store:{name:"MODA",tagline:"Timeless elegance, crafted for you.",footer:"&copy; 2026 MODA. All rights reserved."},
+  hero:{title:"The Art of Refined Dressing",subtitle:"Discover our curated collection.",cta:"Explore Collection",image:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=600&fit=crop"},
+  promotions:[{id:1,title:"Complimentary Shipping",desc:"On all orders over $200",code:"SHIPFREE"},{id:2,title:"New Member Offer",desc:"10% off your first purchase",code:"WELCOME10"},{id:3,title:"Seasonal Edit",desc:"Up to 30% off selected styles",code:"SEASON30"}],
+  vouchers:[{code:"SHIPFREE",type:"free_shipping",value:0,label:"Free Shipping",minOrder:200},{code:"WELCOME10",type:"percent",value:10,label:"10% Off",minOrder:0},{code:"SEASON30",type:"percent",value:30,label:"30% Off",minOrder:0},{code:"MODA20",type:"fixed",value:20,label:"$20 Off",minOrder:100}],
+  features:["Free shipping worldwide","30-day easy returns","Ethically sourced materials","Made-to-order available"],
+  social:{instagram:"#",pinterest:"#",tiktok:"#",youtube:"#"}
+};
+
+/* ===== STATE ===== */
+var currentLang = localStorage.getItem('moda_lang')||'en_us';
+var currentCurrency = localStorage.getItem('moda_currency')||'USD';
+var products=[],siteData={},activeProducts=[];
+var cart=JSON.parse(localStorage.getItem('moda_cart'))||[];
+var orders=JSON.parse(localStorage.getItem('moda_orders'))||[];
+var currentFilter='all',currentSort='default';
+var selectedProduct=null,selectedSize=null,selectedColor=null;
+var appliedDiscount=null;
+var recentlyViewed=JSON.parse(localStorage.getItem('moda_recent'))||[];
+
+/* ===== DOM REFS ===== */
+var grid=document.getElementById('productGrid');
+var filterBar=document.getElementById('filterBar');
+var sortSelect=document.getElementById('sortSelect');
+var cartCount=document.getElementById('cartCount');
+var cartSidebar=document.getElementById('cartSidebar');
+var cartOverlay=document.getElementById('cartOverlay');
+var cartItems=document.getElementById('cartItems');
+var cartFooter=document.getElementById('cartFooter');
+var cartTotal=document.getElementById('cartTotal');
+var cartTotalOrig=document.getElementById('cartTotalOriginal');
+var overlay=document.getElementById('modalOverlay');
+var toast=document.getElementById('toast');
+var toastMsg=document.getElementById('toastMsg');
+var checkoutOverlay=document.getElementById('checkoutOverlay');
+var orderOverlay=document.getElementById('orderOverlay');
+var langSel=document.getElementById('langSelect');
+var currSel=document.getElementById('currencySelect');
+
+/* ===== TRANSLATION ===== */
+function t(key){var l=LANG[currentLang];return l&&l[key]?l[key]:LANG.en_us[key]||key;}
+function applyLang(){
+  langSel.value=currentLang;
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    var key=el.dataset.lang;
+    var val=t(key);
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') el.placeholder=val;
+    else if(el.tagName==='OPTION') el.textContent=val;
+    else el.innerHTML=val;
+  });
+  document.title='MODA — '+t('nav_collection');
+}
+langSel.addEventListener('change',function(){currentLang=this.value;localStorage.setItem('moda_lang',currentLang);applyLang();});
+
+/* ===== CURRENCY ===== */
+function convertPrice(usd){return usd*CURRENCIES[currentCurrency].rate;}
+function formatPrice(usd){
+  var c=CURRENCIES[currentCurrency];var v=usd*c.rate;
+  if(currentCurrency==='IDR') return c.symbol+Math.round(v).toLocaleString('id-ID');
+  if(currentCurrency==='JPY') return c.symbol+Math.round(v).toLocaleString('ja-JP');
+  return c.symbol+v.toFixed(2);
+}
+currSel.addEventListener('change',function(){currentCurrency=this.value;localStorage.setItem('moda_currency',currentCurrency);renderAll();});
+
+/* ===== TOAST ===== */
+function showToast(msg){toastMsg.innerHTML=msg;toast.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){toast.classList.remove('show');},2600);}
+
+/* ===== CART ===== */
+function updateCartCount(){var t=cart.reduce(function(s,i){return s+i.qty;},0);cartCount.textContent=t;localStorage.setItem('moda_cart',JSON.stringify(cart));}
+
+function getCartTotal(){return cart.reduce(function(s,i){return s+i.price*i.qty;},0);}
+
+function renderCart(){
+  if(!cart.length){
+    cartItems.innerHTML='<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>'+t('cart_empty')+'</p></div>';
+    cartFooter.style.display='none';document.getElementById('cartPromo').style.display='none';
+    updateCartCount();return;
+  }
+  document.getElementById('cartPromo').style.display='block';
+  var html='',subtotal=getCartTotal();
+  cart.forEach(function(item,idx){
+    var it=item.price*item.qty;
+    html+='<div class="cart-item"><img class="cart-item-img" src="'+item.image+'" alt="'+item.name+'">'+
+      '<div class="cart-item-info"><div class="cart-item-name">'+item.name+'</div>'+
+      '<div class="cart-item-detail">'+(item.size||'')+(item.color&&item.color!=='#none'?' · '+item.color:'')+'</div>'+
+      '<div class="cart-item-price">'+formatPrice(it)+'</div>'+
+      '<div class="cart-item-actions"><button class="qty-btn" data-idx="'+idx+'" data-dir="-1">&minus;</button>'+
+      '<span class="qty-value">'+item.qty+'</span>'+
+      '<button class="qty-btn" data-idx="'+idx+'" data-dir="1">+</button>'+
+      '<button class="cart-remove" data-idx="'+idx+'"><i class="fas fa-times"></i></button></div></div></div>';
+  });
+  cartItems.innerHTML=html;cartFooter.style.display='block';
+  updateTotals(subtotal);updateCartCount();
+}
+
+function updateTotals(subtotal){
+  if(subtotal===undefined)subtotal=getCartTotal();
+  var discount=appliedDiscount?calcDiscount(subtotal):0;
+  if(appliedDiscount&&discount>0){
+    cartTotalOrig.style.display='flex';cartTotalOrig.innerHTML='<span>'+t('cart_subtotal')+'</span><span>'+formatPrice(subtotal)+'</span>';
+    cartTotal.textContent=formatPrice(Math.max(0,subtotal-discount));
+  }else{
+    cartTotalOrig.style.display='none';cartTotal.textContent=formatPrice(subtotal);
+  }
+}
+
+function calcDiscount(subtotal){
+  if(!appliedDiscount)return 0;
+  if(appliedDiscount.type==='percent') return subtotal*appliedDiscount.value/100;
+  if(appliedDiscount.type==='fixed') return appliedDiscount.value;
+  return 0;
+}
+
+document.addEventListener('click',function(e){
+  var qty=e.target.closest('.qty-btn');if(qty){
+    var idx=+qty.dataset.idx,dir=+qty.dataset.dir;
+    cart[idx].qty=Math.max(1,cart[idx].qty+dir);renderCart();return;
+  }
+  var rm=e.target.closest('.cart-remove');if(rm){cart.splice(+rm.dataset.idx,1);appliedDiscount=null;document.getElementById('cartDiscount').style.display='none';renderCart();}
+});
+
+function addToCart(prod,size,color){
+  var existing=cart.find(function(i){return i.id===prod.id&&i.size===size;});
+  if(existing){existing.qty++;}else{cart.push({id:prod.id,name:prod.name,price:prod.price,image:prod.image,size:size||null,color:color,qty:1});}
+  renderCart();showToast(t('added'));
+}
+
+/* ===== CART TOGGLE ===== */
+document.getElementById('cartToggle').onclick=function(){cartSidebar.classList.add('open');cartOverlay.classList.add('open');};
+document.getElementById('cartClose').onclick=closeCart;cartOverlay.onclick=closeCart;
+function closeCart(){cartSidebar.classList.remove('open');cartOverlay.classList.remove('open');}
+
+/* ===== PROMO CODE ===== */
+document.getElementById('promoApplyBtn').onclick=function(){
+  var code=document.getElementById('promoInput').value.trim().toUpperCase();
+  if(!code){showToast(t('promo_invalid'));return;}
+  var vouchers=siteData.vouchers||FALLBACK_SITE.vouchers;
+  var v=vouchers.find(function(x){return x.code===code;});
+  var discountEl=document.getElementById('cartDiscount');
+  if(!v){
+    discountEl.style.display='flex';discountEl.className='cart-discount invalid';discountEl.textContent=t('promo_invalid');
+    appliedDiscount=null;renderCart();return;
+  }
+  var subtotal=getCartTotal();
+  if(v.minOrder>subtotal){
+    discountEl.style.display='flex';discountEl.className='cart-discount invalid';
+    discountEl.textContent='Minimum order '+formatPrice(v.minOrder);appliedDiscount=null;renderCart();return;
+  }
+  discountEl.style.display='flex';discountEl.className='cart-discount';
+  discountEl.innerHTML='<span>'+v.label+'</span><span>-'+formatPrice(calcDiscount(subtotal))+ '</span>';
+  appliedDiscount=v;renderCart();showToast(t('promo_applied'));
+};
+
+/* ===== CHECKOUT ===== */
+document.getElementById('cartCheckoutBtn').onclick=openCheckout;
+document.getElementById('checkoutClose').onclick=closeCheckout;
+checkoutOverlay.addEventListener('click',function(e){if(e.target===checkoutOverlay)closeCheckout();});
+
+function openCheckout(){
+  if(!cart.length){showToast(t('cart_empty'));return;}closeCart();
+  var html='',total=0;
+  cart.forEach(function(item){var it=item.price*item.qty;total+=it;
+    html+='<div class="checkout-summary-item"><span>'+item.name+' x'+item.qty+'</span><span>'+formatPrice(it)+'</span></div>';});
+  var discount=appliedDiscount?calcDiscount(total):0;
+  if(discount>0) html+='<div class="checkout-summary-item" style="color:#16a34a"><span>'+t('promo_applied')+'</span><span>-'+formatPrice(discount)+'</span></div>';
+  html+='<div class="checkout-summary-total"><span>Total</span><span>'+formatPrice(Math.max(0,total-discount))+'</span></div>';
+  document.getElementById('checkoutSummary').innerHTML=html;
+  document.getElementById('checkoutForm').style.display='block';document.getElementById('orderConfirm').style.display='none';
+  checkoutOverlay.classList.add('open');
+}
+function closeCheckout(){checkoutOverlay.classList.remove('open');}
+
+document.getElementById('placeOrderBtn').onclick=function(){
+  var name=document.getElementById('coName').value.trim();
+  var phone=document.getElementById('coPhone').value.trim();
+  var address=document.getElementById('coAddress').value.trim();
+  if(!name||!phone||!address){showToast(t('checkout_required'));return;}
+  var orderNum='#MODA-'+String(Date.now()).slice(-6);
+  var total=getCartTotal();var discount=appliedDiscount?calcDiscount(total):0;
+  var order={id:orderNum,name:name,phone:phone,address:address,
+    city:document.getElementById('coCity').value,postal:document.getElementById('coPostal').value,
+    payment:document.getElementById('coPayment').value,
+    items:JSON.parse(JSON.stringify(cart)),total:Math.max(0,total-discount),originalTotal:total,
+    discount:discount,status:'pending',date:new Date().toISOString()};
+  orders.push(order);localStorage.setItem('moda_orders',JSON.stringify(orders));
+  document.getElementById('checkoutForm').style.display='none';
+  document.getElementById('orderNumber').textContent=orderNum;
+  document.getElementById('orderConfirm').style.display='block';
+  cart=[];appliedDiscount=null;renderCart();
+};
+
+/* ===== ORDER TRACKING ===== */
+document.getElementById('orderTrackLink').onclick=function(e){e.preventDefault();orderOverlay.classList.add('open');};
+document.getElementById('orderClose').onclick=function(){orderOverlay.classList.remove('open');document.getElementById('orderResult').classList.remove('open');};
+orderOverlay.addEventListener('click',function(e){if(e.target===orderOverlay){orderOverlay.classList.remove('open');document.getElementById('orderResult').classList.remove('open');}});
+
+document.getElementById('orderTrackBtn').onclick=function(){
+  var num=document.getElementById('orderTrackInput').value.trim().toUpperCase();
+  var resultEl=document.getElementById('orderResult');
+  if(!num){resultEl.classList.remove('open');return;}
+  var order=orders.find(function(o){return o.id===num;});
+  if(!order){
+    resultEl.innerHTML='<div style="text-align:center;padding:20px;color:#B0A89F"><p>'+t('order_notfound')+'</p></div>';
+    resultEl.classList.add('open');return;
+  }
+  var statusKey='status_'+order.status;
+  var statusHtml='<span class="order-status-badge order-status-'+order.status+'">'+(LANG[currentLang]&&LANG[currentLang][statusKey]?LANG[currentLang][statusKey]:order.status)+'</span>';
+  var statuses=['pending','processing','shipped','delivered'];
+  var currentIdx=statuses.indexOf(order.status);
+  var timeline='';var icons=['fas fa-clock','fas fa-spinner','fas fa-truck','fas fa-check-circle'];
+  statuses.forEach(function(s,i){
+    var done=i<=currentIdx&&i!==-1;var cancelled=order.status==='cancelled';
+    var label=LANG[currentLang]&&LANG[currentLang]['status_'+s]?LANG[currentLang]['status_'+s]:s;
+    if(cancelled&&i===0) timeline+='<div class="order-timeline-step"><i class="fas fa-times-circle" style="color:#dc2626"></i> '+t('status_cancelled')+'</div>';
+    else if(cancelled) {}
+    else timeline+='<div class="order-timeline-step"><i class="'+icons[i]+' '+(done?'done':'pending')+'"></i> '+label+'</div>';
+  });
+  if(order.status==='cancelled') timeline='<div class="order-timeline-step"><i class="fas fa-times-circle" style="color:#dc2626"></i> '+t('status_cancelled')+'</div>';
+  resultEl.innerHTML='<div class="order-result-card"><h4>'+order.id+'</h4>'+
+    '<div class="order-result-row"><span>'+t('checkout_name')+'</span><span>'+order.name+'</span></div>'+
+    '<div class="order-result-row"><span>'+t('checkout_phone')+'</span><span>'+order.phone+'</span></div>'+
+    '<div class="order-result-row"><span>Status</span><span>'+statusHtml+'</span></div>'+
+    '<div class="order-result-row"><span>'+t('cart_subtotal')+'</span><span>'+formatPrice(order.total)+'</span></div>'+
+    '<div class="order-timeline">'+timeline+'</div></div>';
+  resultEl.classList.add('open');
+};
+document.getElementById('orderTrackInput').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('orderTrackBtn').click();});
+
+/* ===== RENDER PRODUCTS ===== */
+function renderProducts(data){
+  if(!data.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#B0A89F;padding:60px 0">'+t('nav_collection')+'</p>';return;}
+  grid.innerHTML=data.map(function(p){
+    var stars='\u2605'.repeat(Math.floor(p.rating))+(p.rating%1>=0.5?'\u00BD':'');
+    return '<div class="product-card" data-id="'+p.id+'"><div class="product-img-wrap">'+
+      (p.badge?'<span class="product-badge">'+p.badge+'</span>':'')+
+      '<img src="'+p.image+'" alt="'+p.name+'" loading="lazy"></div>'+
+      '<div class="product-body"><div class="product-cat">'+p.category+'</div>'+
+      '<div class="product-name">'+p.name+'</div>'+
+      '<div class="product-rating">'+stars+' <span style="color:#B0A89F;font-size:0.7rem">('+p.rating+')</span></div>'+
+      '<div class="product-price"><span class="price-current">'+formatPrice(p.price)+'</span>'+
+      (p.oldPrice?'<span class="price-old">'+formatPrice(p.oldPrice)+'</span>':'')+'</div>'+
+      '<div class="product-actions"><button class="btn-add" data-id="'+p.id+'">'+t('add_to_cart')+'</button>'+
+      '<button class="btn-view" data-id="'+p.id+'"><i class="fas fa-eye"></i></button></div></div></div>';
+  }).join('');
+}
+
+/* ===== SORT + FILTER ===== */
+filterBar.addEventListener('click',function(e){
+  var pill=e.target.closest('.filter-pill');if(!pill)return;
+  filterBar.querySelectorAll('.filter-pill').forEach(function(p){p.classList.remove('active');});
+  pill.classList.add('active');currentFilter=pill.dataset.filter;applyFilters();
+});
+sortSelect.addEventListener('change',function(){currentSort=this.value;applyFilters();});
+
+function applyFilters(){
+  var filtered=products.slice();
+  if(currentFilter!=='all')filtered=filtered.filter(function(p){return p.category===currentFilter;});
+  if(currentSort==='price_asc')filtered.sort(function(a,b){return a.price-b.price;});
+  else if(currentSort==='price_desc')filtered.sort(function(a,b){return b.price-a.price;});
+  else if(currentSort==='rating')filtered.sort(function(a,b){return b.rating-a.rating;});
+  activeProducts=filtered;renderProducts(filtered);
+}
+
+/* ===== GRID CLICKS ===== */
+grid.addEventListener('click',function(e){
+  var add=e.target.closest('.btn-add');if(add){e.stopPropagation();
+    var p=products.find(function(x){return x.id===+add.dataset.id;});if(p)addToCart(p,p.sizes[0],null);return;}
+  var view=e.target.closest('.btn-view');if(view){e.stopPropagation();openModal(+view.dataset.id);return;}
+  var card=e.target.closest('.product-card');if(card)openModal(+card.dataset.id);
+});
+
+/* ===== MODAL ===== */
+function openModal(id){
+  var p=products.find(function(x){return x.id===id;});if(!p)return;
+  selectedProduct=p;selectedSize=p.sizes[0];selectedColor=null;
+  // Recently viewed
+  recentlyViewed=recentlyViewed.filter(function(x){return x!==id;});recentlyViewed.unshift(id);
+  if(recentlyViewed.length>8)recentlyViewed=recentlyViewed.slice(0,8);
+  localStorage.setItem('moda_recent',JSON.stringify(recentlyViewed));renderRecent();
+
+  document.getElementById('modalMainImg').src=p.images?p.images[0]:p.image;
+  document.getElementById('modalCat').textContent=p.category;
+  document.getElementById('modalName').textContent=p.name;
+  var stars='\u2605'.repeat(Math.floor(p.rating))+(p.rating%1>=0.5?'\u00BD':'');
+  document.getElementById('modalRating').textContent=stars+'  '+p.rating;
+  document.getElementById('modalDesc').textContent=p.description||'';
+  var priceEl=document.getElementById('modalPrice');
+  priceEl.innerHTML='<span style="color:#C9A96E">'+formatPrice(p.price)+'</span>';
+  if(p.oldPrice)priceEl.innerHTML+=' <span style="color:#B0A89F;text-decoration:line-through;font-size:1rem;font-weight:400">'+formatPrice(p.oldPrice)+'</span>';
+
+  var thumbs=document.getElementById('modalThumbs');
+  var images=p.images||[p.image];
+  thumbs.innerHTML=images.map(function(img,i){return '<img class="modal-thumb'+(i===0?' active':'')+'" src="'+img+'" data-idx="'+i+'">';}).join('');
+
+  document.getElementById('sizeOptions').innerHTML=p.sizes.map(function(s){return '<button class="size-btn'+(s===selectedSize?' active':'')+'" data-val="'+s+'">'+s+'</button>';}).join('');
+  document.getElementById('colorOptions').innerHTML=p.colors.map(function(c){return '<button class="color-btn'+(c===selectedColor?' active':'')+'" data-val="'+c+'" style="background:'+c+'"></button>';}).join('');
+  overlay.classList.add('open');
+  renderRelated(p);
+}
+
+function renderRelated(p){
+  var el=document.getElementById('relatedProducts');
+  var related=products.filter(function(x){return x.category===p.category&&x.id!==p.id;}).slice(0,3);
+  if(!related.length){el.style.display='none';return;}
+  el.style.display='block';
+  el.innerHTML='<h4>'+t('section_recent')+'</h4><div class="related-grid">'+
+    related.map(function(r){return '<div class="related-item" data-id="'+r.id+'"><img src="'+r.image+'" alt="'+r.name+'"><p>'+r.name+'</p></div>';}).join('')+'</div>';
+  el.querySelectorAll('.related-item').forEach(function(item){
+    item.addEventListener('click',function(){var rid=+this.dataset.id;openModal(rid);});
+  });
+}
+
+document.getElementById('modalClose').onclick=function(){overlay.classList.remove('open');};
+overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.classList.remove('open');});
+document.getElementById('modalThumbs').addEventListener('click',function(e){
+  var t=e.target.closest('.modal-thumb');if(!t)return;
+  document.querySelectorAll('.modal-thumb').forEach(function(x){x.classList.remove('active');});
+  t.classList.add('active');document.getElementById('modalMainImg').src=t.src;
+});
+document.getElementById('sizeOptions').addEventListener('click',function(e){
+  var b=e.target.closest('.size-btn');if(!b)return;
+  document.querySelectorAll('.size-btn').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');selectedSize=b.dataset.val;
+});
+document.getElementById('colorOptions').addEventListener('click',function(e){
+  var b=e.target.closest('.color-btn');if(!b)return;
+  document.querySelectorAll('.color-btn').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');selectedColor=b.dataset.val;
+});
+document.getElementById('modalAddBtn').onclick=function(){if(selectedProduct){addToCart(selectedProduct,selectedSize,selectedColor);overlay.classList.remove('open');}};
+
+/* ===== RECENTLY VIEWED ===== */
+function renderRecent(){
+  var section=document.getElementById('recentSection');
+  var grid=document.getElementById('recentGrid');
+  if(!recentlyViewed.length){section.style.display='none';return;}
+  var items=recentlyViewed.map(function(id){return products.find(function(p){return p.id===id;});}).filter(Boolean);
+  if(!items.length){section.style.display='none';return;}
+  section.style.display='block';
+  grid.innerHTML=items.slice(0,4).map(function(p){
+    return '<div class="recent-item" data-id="'+p.id+'"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"><div><h4>'+p.name+'</h4><span>'+formatPrice(p.price)+'</span></div></div>';
+  }).join('');
+  grid.querySelectorAll('.recent-item').forEach(function(item){
+    item.addEventListener('click',function(){openModal(+this.dataset.id);});
+  });
+}
+
+/* ===== PROMOTIONS ===== */
+function renderPromotions(promos){
+  var g=document.getElementById('promoGrid');
+  g.innerHTML=promos.map(function(p){return '<div class="promo-card"><i class="fas fa-tag"></i><h3>'+p.title+'</h3><p>'+p.desc+'</p><span class="promo-code">'+p.code+'</span></div>';}).join('');
+}
+
+/* ===== FEATURES ===== */
+function renderFeatures(features){
+  var strip=document.getElementById('featuresStrip');var icons=['fas fa-truck','fas fa-undo','fas fa-leaf','fas fa-tshirt'];
+  strip.innerHTML=features.map(function(f,i){return '<div class="feature"><div><i class="'+(icons[i]||'fas fa-check')+'"></i></div><h5>'+f+'</h5></div>';}).join('');
+}
+
+/* ===== CATEGORIES CLICK ===== */
+document.getElementById('catGrid').addEventListener('click',function(e){
+  var card=e.target.closest('.cat-card');if(!card)return;
+  var cat=card.querySelector('h4').textContent;
+  var pill=filterBar.querySelector('[data-filter="'+cat+'"]');
+  if(pill){filterBar.querySelectorAll('.filter-pill').forEach(function(p){p.classList.remove('active');});
+    pill.classList.add('active');currentFilter=cat;applyFilters();
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+});
+
+/* ===== NAVBAR SCROLL ===== */
+window.addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);});
+
+/* ===== RENDER ALL ===== */
+function renderAll(){
+  applyFilters();renderCart();renderRecent();
+  if(siteData.promotions)renderPromotions(siteData.promotions);
+  applyLang();
+}
+
+/* ===== INIT ===== */
+function init(){
+  langSel.value=currentLang;currSel.value=currentCurrency;
+  var stored=JSON.parse(localStorage.getItem('moda_overrides')||'{}');
+  Promise.all([
+    fetch('products.json').then(function(r){return r.json();}).catch(function(){return null;}),
+    fetch('site-data.json').then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(results){
+    if(stored.products&&stored.products.length)products=stored.products;
+    else if(results[0])products=results[0];
+    else products=FALLBACK_PRODUCTS;
+    if(stored.siteData)siteData=stored.siteData;
+    else if(results[1])siteData=results[1];
+    else siteData=FALLBACK_SITE;
+    renderAll();renderPromotions(siteData.promotions||FALLBACK_SITE.promotions);
+    renderFeatures(siteData.features||FALLBACK_SITE.features);
+  });
+}
+init();
+</script>
+</body>
+</html>
